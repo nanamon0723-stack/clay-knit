@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>CLAY KNIT 3D</title><style>*{box-sizing:border-box}body{margin:0;background:#c5d6b5;font:15px system-ui;color:#534439}canvas{display:block;touch-action:none}#hud{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none}#hud span,#hint{background:#fff5e5e8;padding:10px;border-radius:14px}#hint{position:absolute;top:65px;left:12px;max-width:85%;font-size:13px}button,select{background:#fff4e4;border:1px solid #bca68e;border-radius:12px;padding:12px;color:#534439;font:inherit;touch-action:none}#pad{position:absolute;bottom:15px;left:15px;text-align:center}#pad button{width:48px;height:48px;padding:0;margin:2px}#actions{position:absolute;bottom:20px;right:15px;display:grid;gap:8px}#panel{position:absolute;top:20%;left:50%;transform:translateX(-50%);width:min(90%,340px);background:#fff4e4;padding:20px;border-radius:22px;box-shadow:0 12px 40px #49392c55}#panel button{margin:4px}#error{position:absolute;top:40%;left:10%;right:10%;background:white;padding:20px} [hidden]{display:none!important}#hud span{box-shadow:0 4px 16px #55412b20;font-weight:700}button{box-shadow:0 3px 0 #bca68e88;background:#fff9ed}button:active{transform:translateY(2px)}#hint{background:#fff9eddd}#panel{border:2px solid #fff9ed} #hud small{font-size:10px;opacity:.65}#zoom{font-size:12px}button{user-select:none;-webkit-user-select:none} body{overflow:hidden;touch-action:none;overscroll-behavior:none}#pad{position:fixed;inset:0;pointer-events:none;z-index:2;--s:clamp(90px,24vh,132px)}.stick{position:absolute;bottom:25px;width:var(--s);height:var(--s);border-radius:50%;pointer-events:auto;touch-action:none;background:radial-gradient(circle,#f9eedc88 0 55%,#b7a38e99 56% 58%,#fff3db99 59%);border:2px solid #fff8e7bb;box-shadow:0 3px 12px #59463744,inset 0 2px 8px #66534444;user-select:none}.stick.left{left:18px}.stick.right{right:18px}.stick i{position:absolute;left:50%;top:50%;width:44%;height:44%;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 32% 25%,#fff2df,#d0b49a);box-shadow:0 3px 7px #604a3866;border:1px solid #fff4dd;pointer-events:none}.stick small{position:absolute;top:100%;left:50%;transform:translateX(-50%);background:#fff5dfc9;border-radius:10px;padding:2px 10px;white-space:nowrap;color:#625144}#actions{z-index:3;bottom:calc(clamp(90px,24vh,132px) + 38px);right:18px;gap:5px}#actions button{padding:8px 12px;font-size:13px}body.knitting #actions{bottom:18px}#panel{z-index:5;max-height:75vh;overflow:auto;touch-action:pan-y}#hud,#hint{z-index:3;pointer-events:none}@media (orientation:landscape) and (max-height:420px){#actions{bottom:20px;right:calc(clamp(90px,24vh,132px) + 37px);grid-template-columns:repeat(3,auto)}body.knitting #actions{right:18px;grid-template-columns:repeat(2,auto)}} </style><div id="hud"><span>🧶 CLAY KNIT <small>v0.5</small></span><span id="money"></span></div><div id="hint">왼손 이동 · 오른손 시점 조절</div><div id="pad"><div class="stick left" id="moveStick" aria-label="이동"><i></i><small>이동</small></div><div class="stick right" id="lookStick" aria-label="시점"><i></i><small>시점</small></div></div><div id="actions"><button id="zoom" aria-label="캐릭터 가까이 보기">가까이 보기</button><button id="interact">대화 / 입장</button><button id="knit">🧶 뜨개질</button></div><div id="panel" hidden></div><div id="error">3D 엔진을 불러오는 중… 인터넷 연결이 필요해요.</div><script type="module">
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>CLAY KNIT 3D</title><style>*{box-sizing:border-box}body{margin:0;background:#c5d6b5;font:15px system-ui;color:#534439}canvas{display:block;touch-action:none}#hud{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none}#hud span,#hint{background:#fff5e5e8;padding:10px;border-radius:14px}#hint{position:absolute;top:65px;left:12px;max-width:85%;font-size:13px}button,select{background:#fff4e4;border:1px solid #bca68e;border-radius:12px;padding:12px;color:#534439;font:inherit;touch-action:none}#pad{position:absolute;bottom:15px;left:15px;text-align:center}#pad button{width:48px;height:48px;padding:0;margin:2px}#actions{position:absolute;bottom:20px;right:15px;display:grid;gap:8px}#panel{position:absolute;top:20%;left:50%;transform:translateX(-50%);width:min(90%,340px);background:#fff4e4;padding:20px;border-radius:22px;box-shadow:0 12px 40px #49392c55}#panel button{margin:4px}#error{position:absolute;top:40%;left:10%;right:10%;background:white;padding:20px} [hidden]{display:none!important}#hud span{box-shadow:0 4px 16px #55412b20;font-weight:700}button{box-shadow:0 3px 0 #bca68e88;background:#fff9ed}button:active{transform:translateY(2px)}#hint{background:#fff9eddd}#panel{border:2px solid #fff9ed} #hud small{font-size:10px;opacity:.65}#zoom{font-size:12px}button{user-select:none;-webkit-user-select:none} body{overflow:hidden;touch-action:none;overscroll-behavior:none}#pad{position:fixed;inset:0;pointer-events:none;z-index:2;--s:clamp(90px,24vh,132px)}.stick{position:absolute;bottom:25px;width:var(--s);height:var(--s);border-radius:50%;pointer-events:auto;touch-action:none;background:radial-gradient(circle,#f9eedc88 0 55%,#b7a38e99 56% 58%,#fff3db99 59%);border:2px solid #fff8e7bb;box-shadow:0 3px 12px #59463744,inset 0 2px 8px #66534444;user-select:none}.stick.left{left:18px}.stick.right{right:18px}.stick i{position:absolute;left:50%;top:50%;width:44%;height:44%;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 32% 25%,#fff2df,#d0b49a);box-shadow:0 3px 7px #604a3866;border:1px solid #fff4dd;pointer-events:none}.stick small{position:absolute;top:100%;left:50%;transform:translateX(-50%);background:#fff5dfc9;border-radius:10px;padding:2px 10px;white-space:nowrap;color:#625144}#actions{z-index:3;bottom:calc(clamp(90px,24vh,132px) + 38px);right:18px;gap:5px}#actions button{padding:8px 12px;font-size:13px}body.knitting #actions{bottom:18px}#panel{z-index:5;max-height:75vh;overflow:auto;touch-action:pan-y}#hud,#hint{z-index:3;pointer-events:none}@media (orientation:landscape) and (max-height:420px){#actions{bottom:20px;right:calc(clamp(90px,24vh,132px) + 37px);grid-template-columns:repeat(3,auto)}body.knitting #actions{right:18px;grid-template-columns:repeat(2,auto)}} </style><div id="hud"><span>🧶 CLAY KNIT <small>v0.6</small></span><span id="money"></span></div><div id="hint">왼손 이동 · 오른손 시점 조절</div><div id="pad"><div class="stick left" id="moveStick" aria-label="이동"><i></i><small>이동</small></div><div class="stick right" id="lookStick" aria-label="시점"><i></i><small>시점</small></div></div><div id="actions"><button id="zoom" aria-label="캐릭터 가까이 보기">가까이 보기</button><button id="interact">대화 / 입장</button><button id="knit">🧶 뜨개질</button></div><div id="panel" hidden></div><div id="error">3D 엔진을 불러오는 중… 인터넷 연결이 필요해요.</div><script type="module">
 import * as T from 'https://esm.sh/three@0.160.0';
 import {RoundedBoxGeometry} from 'https://esm.sh/three@0.160.0/examples/jsm/geometries/RoundedBoxGeometry.js';
 const $=x=>document.getElementById(x);let save={money:300,stock:0,scarf:false,shoes:false,quest:false,done:false,n:0,total:24};try{Object.assign(save,JSON.parse(localStorage.getItem('clay3d')||'{}'))}catch{}function persist(){try{localStorage.setItem('clay3d',JSON.stringify(save))}catch{}$('money').textContent=save.money+' 실방울'}persist();
@@ -27,61 +27,85 @@ const smoothDollGeo=new T.SphereGeometry(1,40,28);
 function dollPart(p,c,x,y,z,sx,sy=sx,sz=sx){const m=new T.Mesh(smoothDollGeo,porcelain(c));m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=true;m.receiveShadow=true;p.add(m);return m}
 function dollCurve(p,c,pts,r){const curve=new T.CatmullRomCurve3(pts.map(v=>new T.Vector3(...v)));const m=new T.Mesh(new T.TubeGeometry(curve,24,r,8,false),porcelain(c));p.add(m);m.castShadow=true;return m}
 function hairShell(parent,c){const pos=[],uv=[],idx=[],N=64,M=24;for(let j=0;j<=M;j++)for(let i=0;i<=N;i++){const u=i/N,phi=u*Math.PI*2,front=Math.max(0,Math.cos(phi));const hem=2.12-.98*Math.pow(front,3)+.045*Math.sin(phi*3);const theta=.004+(hem-.004)*j/M;const wave=1+.008*Math.sin(phi*7+theta*3);pos.push(.435*Math.sin(theta)*Math.sin(phi)*wave,.465*Math.cos(theta)+.035,.388*Math.sin(theta)*Math.cos(phi)*wave-.018);uv.push(u,1-j/M);if(j<M&&i<N){let k=j*(N+1)+i;idx.push(k,k+N+1,k+1,k+1,k+N+1,k+N+2)}}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();const mat=porcelain(c).clone();mat.side=T.DoubleSide;const m=new T.Mesh(g,mat);m.castShadow=true;m.receiveShadow=true;parent.add(m)}
+// v0.6: stylized cozy-game character, continuous modeled silhouettes and tailored knitwear.
+function softProfile(p,c,points,x,y,z,depth=1,knitted=false){
+ const g=new T.LatheGeometry(points.map(v=>new T.Vector2(v[0],v[1])),48);
+ const m=new T.Mesh(g,knitted?wool(c):porcelain(c));m.position.set(x,y,z);m.scale.z=depth;m.castShadow=true;m.receiveShadow=true;p.add(m);return m
+}
+function softLimb(p,c,points,r,knitted=false){
+ const curve=new T.CatmullRomCurve3(points.map(v=>new T.Vector3(...v)));const m=new T.Mesh(new T.TubeGeometry(curve,24,r,12,false),knitted?wool(c):porcelain(c));p.add(m);m.castShadow=true;m.receiveShadow=true;return m
+}
+function faceModel(p,c){
+ const g=new T.SphereGeometry(1,64,40),v=g.attributes.position;
+ for(let i=0;i<v.count;i++){const x=v.getX(i),y=v.getY(i),z=v.getZ(i);const jaw=1-.18*Math.max(0,-y);v.setXYZ(i,.326*x*jaw,.367*y,.294*z*(1-.07*Math.max(0,-y)));}
+ g.computeVertexNormals();const m=new T.Mesh(g,porcelain(c));m.castShadow=true;m.receiveShadow=true;p.add(m);return m
+}
+function styledHair(p,c){
+ const N=72,M=30,pos=[],uv=[],ix=[];
+ for(let j=0;j<=M;j++)for(let i=0;i<=N;i++){
+ const u=i/N,phi=u*Math.PI*2,front=Math.max(0,Math.cos(phi));
+ const end=2.62-1.53*Math.pow(front,2.1)+.12*Math.sin(phi+.8)*front;
+ const theta=.008+(end-.008)*j/M,w=1+.008*Math.cos(13*phi+theta*2);
+ pos.push(.351*Math.sin(theta)*Math.sin(phi)*w,.405*Math.cos(theta)+.024,.318*Math.sin(theta)*Math.cos(phi)*w-.025);uv.push(u,1-j/M);
+ if(j<M&&i<N){let k=j*(N+1)+i;ix.push(k,k+1,k+N+1,k+1,k+N+2,k+N+1)}
+ }
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(ix);g.computeVertexNormals();const mat=porcelain(c).clone();mat.side=T.DoubleSide;const m=new T.Mesh(g,mat);p.add(m);m.castShadow=true;m.receiveShadow=true;
+ // Swept, sculpted fringe with a natural side part, no rows of separate beads.
+ for(let i=0;i<3;i++){let l=dollPart(p,c,-.13+i*.079,.265-.017*i,.214,.155,.073,.103);l.rotation.z=-.53+.12*i}
+ const side=dollPart(p,c,.225,.18,.193,.102,.19,.111);side.rotation.z=.40;
+ for(let k=0;k<2;k++){const sign=k?1:-1;const lock=dollPart(p,c,sign*.294,-.045,-.025,.091,.30,.182);lock.rotation.z=sign*.09;}
+}
 function doll(p,x,z,col,hair){
  const a=new T.Group();p.add(a);a.position.set(x,0,z);
- const teacher=hair===0xd9d4c7,skin=teacher?0xe9c6ad:0xf1ceb5, hairColor=teacher?0xaaa69e:0x79533e, dress=teacher?0x8da990:0xc9a0a1, cream=0xf0e2cd, shoe=0x98694e, legs=[],knees=[],arms=[];
- // About 3 heads tall, with small boots and visible articulated legs.
- dollPart(a,dress,0,.65,0,.235,.16,.18);
- for(const side of [-1,1]){
- const leg=new T.Group();leg.position.set(side*.13,.65,0);a.add(leg);
- dollPart(leg,cream,0,-.12,0,.095,.17,.105);
- const knee=new T.Group();knee.position.y=-.25;leg.add(knee);
- dollPart(knee,cream,0,-.095,0,.087,.135,.09);
- dollPart(knee,shoe,0,-.30,.05,.113,.10,.168);
- dollPart(knee,0xc9a58a,0,-.382,.05,.114,.027,.164);
- dollPart(knee,cream,0,-.21,0,.092,.043,.096);
+ const teacher=hair===0xd9d4c7,skin=teacher?0xe7c3a7:0xf1cfb8,hc=teacher?0xa69d95:0x6f4938,cardigan=teacher?0x8ca897:0xa9a0bd,cream=0xf5e9d8,pants=teacher?0x655e58:0x92938a,shoe=0x795c4d;
+ const legs=[],knees=[],arms=[];
+ // Balanced stylized proportions, fitted trousers and articulated knees.
+ dollPart(a,pants,0,1.00,0,.225,.20,.166);
+ for(const sign of [-1,1]){
+ const leg=new T.Group();leg.position.set(sign*.123,1.015,0);a.add(leg);
+ softProfile(leg,pants,[[0,-.50],[.083,-.50],[.109,-.40],[.12,-.17],[.116,-.015],[.082,.045],[0,.045]],0,0,0,.91);
+ const knee=new T.Group();knee.position.y=-.455;leg.add(knee);
+ softProfile(knee,pants,[[0,-.43],[.075,-.43],[.09,-.36],[.093,-.19],[.098,-.03],[.08,.04],[0,.04]],0,0,0,.92);
+ dollPart(knee,shoe,0,-.465,.062,.112,.095,.181);
+ const sole=dollPart(knee,0xc6ab90,0,-.531,.065,.113,.028,.175);
+ dollPart(knee,cream,0,-.393,.005,.086,.025,.085);
+ for(let k=0;k<2;k++)dollCurve(knee,cream,[[-.045,-.43,.153+k*.027],[0,-.423,.167+k*.024],[.045,-.43,.153+k*.027]],.007);
  legs.push(leg);knees.push(knee)
  }
- // Round blouse, soft A-line pinafore, bib and tiny pocket.
- const blouse=dollPart(a,cream,0,1.04,0,.27,.31,.205);blouse.material=wool(cream);
- const skirtGeo=new T.LatheGeometry([new T.Vector2(0,0),new T.Vector2(.22,0),new T.Vector2(.29,.035),new T.Vector2(.305,.09),new T.Vector2(.28,.24),new T.Vector2(.235,.45),new T.Vector2(.19,.56),new T.Vector2(0,.56)],48);
- const skirt=new T.Mesh(skirtGeo,porcelain(dress));skirt.position.set(0,.57,0);skirt.scale.z=.78;skirt.castShadow=true;skirt.receiveShadow=true;a.add(skirt);
- const bib=dollPart(a,dress,0,1.11,.166,.165,.18,.065);
- dollPart(a,cream,0,1.29,.11,.145,.045,.065);
- for(const side of [-1,1]){
- const strap=dollPart(a,dress,side*.14,1.24,.115,.053,.135,.081);strap.rotation.z=side*.14;
- dollPart(a,0xcba269,side*.12,1.17,.224,.027,.027,.014);
- const arm=new T.Group();arm.position.set(side*.24,1.18,0);arm.rotation.z=side*.13;a.add(arm);
- const sleeve=dollPart(arm,cream,side*.07,-.12,0,.107,.18,.11);sleeve.material=wool(cream);
- dollPart(arm,skin,side*.09,-.30,.015,.086,.105,.085);
- dollPart(arm,skin,side*.045,-.28,.065,.04,.053,.04);arms.push(arm)
+ // Knit top with open-front cardigan, rolled edges and tiny buttons.
+ softProfile(a,cream,[[0,0],[.17,0],[.195,.12],[.183,.27],[.218,.43],[.17,.56],[.10,.59],[0,.59]],0,.99,0,.73,true);
+ const torso=softProfile(a,cardigan,[[0,0],[.215,0],[.239,.07],[.224,.23],[.253,.43],[.228,.53],[.145,.61],[0,.61]],0,.985,-.012,.74,true);
+ const insert=dollPart(a,cream,0,1.31,.164,.102,.283,.034);insert.material=wool(cream);
+ for(const sign of [-1,1]){
+ const lapel=softLimb(a,cardigan,[[sign*.09,1.56,.135],[sign*.12,1.43,.178],[sign*.108,1.22,.183],[sign*.096,1.04,.173]],.028,true);
+ const pocket=box(a,cardigan,sign*.161,1.12,.139,.101,.103,.025);pocket.material=wool(cardigan);
+ const arm=new T.Group();arm.position.set(sign*.225,1.49,-.004);arm.rotation.z=sign*.10;a.add(arm);
+ softLimb(arm,cardigan,[[sign*.025,0,0],[sign*.067,-.16,.004],[sign*.08,-.33,.012],[sign*.065,-.425,.018]],.092,true);
+ const cuff=dollPart(arm,cardigan,sign*.065,-.428,.018,.09,.043,.09);cuff.material=wool(cardigan);
+ dollPart(arm,skin,sign*.064,-.514,.027,.071,.105,.067);
+ dollPart(arm,skin,sign*.023,-.488,.061,.038,.059,.036);arms.push(arm)
  }
- const pocket=box(a,dress,.075,.83,.217,.14,.12,.036);pocket.material=porcelain(teacher?0x78937b:0xb7898a);pocket.rotation.z=-.06;
- dollPart(a,skin,0,1.34,0,.11,.12,.11);
- const h=new T.Group();h.position.set(0,1.69,.015);a.add(h);
- dollPart(h,skin,0,-.02,0,.414,.429,.363);
- // Small non-protruding eyes and subtle cheeks, rather than white eyeballs.
- for(const side of [-1,1]){
- dollPart(h,skin,side*.399,-.025,-.01,.071,.098,.073);
- const eye=dollPart(h,0x49352e,side*.145,.022,.339,.043,.057,.022);
- eye.rotation.y=side*.22;
- dollPart(h,0xe8a799,side*.25,-.115,.282,.067,.04,.014).rotation.y=side*.35;
- const brow=dollPart(h,hairColor,side*.144,.125,.333,.052,.013,.013);brow.rotation.z=side*.08;
+ for(let j=0;j<4;j++)dollPart(a,0xc5a379,.126,1.40-j*.085,.197,.016,.016,.010);
+ dollPart(a,skin,0,1.61,0,.106,.138,.108);
+ const h=new T.Group();h.position.set(0,1.96,.012);a.add(h);faceModel(h,skin);
+ for(const sign of [-1,1]){
+ dollPart(h,skin,sign*.309,-.024,-.006,.065,.096,.057);
+ const white=dollPart(h,0xfff7e9,sign*.128,.037,.265,.077,.074,.029);white.rotation.y=sign*.19;white.rotation.z=-sign*.065;
+ const iris=dollPart(h,teacher?0x6c6253:0x78543f,sign*.124,.032,.290,.044,.056,.018);iris.rotation.y=sign*.15;
+ dollPart(h,0x382d28,sign*.124,.033,.306,.023,.034,.010);
+ dollPart(h,0xfffbf0,sign*.124-.011,.056,.315,.011,.013,.006);
+ dollCurve(h,hc,[[sign*.063,.060,.282],[sign*.124,.112,.278],[sign*.19,.080,.251]],.010);
+ const brow=dollPart(h,hc,sign*.13,.148,.251,.061,.014,.018);brow.rotation.z=sign*.08;
+ const cheek=dollPart(h,0xe7aa9d,sign*.204,-.081,.224,.052,.026,.011);cheek.rotation.y=sign*.42;
  }
- dollPart(h,skin,0,-.07,.355,.045,.043,.041);
- dollCurve(h,0xa76a60,[[-.043,-.162,.332],[0,-.17,.345],[.043,-.161,.332]],.008);
- hairShell(h,hairColor);
- // Swept fringe is modeled in wide overlapping clay locks.
- for(let i=0;i<5;i++){const lock=dollPart(h,hairColor,-.25+i*.115,.255+.027*Math.sin(i*.75),.234,.132,.146,.137);lock.rotation.z=-.53+i*.105}
- for(const side of [-1,1]){const lock=dollPart(h,hairColor,side*.352,.028,-.075,.105,.265,.205);lock.rotation.z=side*.075;}
- if(teacher){dollPart(h,hairColor,0,.24,-.32,.19,.17,.17)}
- else{
- const clip=dollPart(h,0xe8bd70,.255,.224,.30,.076,.024,.021);clip.rotation.z=-.42;
- dollPart(h,0xf5d8a0,.255,.224,.318,.018,.018,.01);
- }
+ dollPart(h,skin,0,-.049,.289,.041,.053,.052);
+ dollCurve(h,0xa56c61,[[-.051,-.148,.261],[0,-.161,.278],[.051,-.148,.261]],.009);
+ styledHair(h,hc);
+ if(!teacher){const clip=dollPart(h,0xd8bb78,-.244,.20,.256,.065,.016,.012);clip.rotation.z=.56}
+ else dollPart(h,hc,0,.18,-.278,.17,.17,.13);
  a.userData={legs,knees,arms,head:h};return a
 }
-const player=doll(village,0,4,0xb3a3c9,0x765644),npc=doll(village,3,1,0x8ea68a,0xd9d4c7);let scarf=mesh(new T.TorusGeometry(.19,.055,12,32),0xb48bc6,player,0,1.2,0);scarf.material=wool(0xb48bc6);scarf.position.y=1.32;scarf.rotation.x=Math.PI/2;scarf.visible=save.scarf;let angle=Math.PI/7,elevation=.48,closeView=false,dir=null,view='town',auto=false,acc=0;const work=new T.Group();scene.add(work);work.visible=false;box(work,0xc9a47d,0,-.6,0,12,.3,9);const hands=[];for(let s of [-1,1]){let h=new T.Group();work.add(h);h.position.set(s*1.2,.1,.5);ball(h,0xe8b79a,0,0,0,.42,.24,.35);for(let i=0;i<4;i++)ball(h,0xf0c4a7,-.27+i*.17,.03,-.28,.1,.12,.28);let needle=cyl(h,0xb88d59,-s*.35,.2,-.3,.045,.045,2.2);needle.rotation.z=s*1.05;hands.push(h)}const yarn=new T.Group();work.add(yarn);yarn.position.set(2.05,-.02,-.45);const core=ball(yarn,0xb18bc8,0,0,0,.43,.39,.43);core.material=wool(0xb18bc8);
+const player=doll(village,0,4,0xb3a3c9,0x765644),npc=doll(village,3,1,0x8ea68a,0xd9d4c7);let scarf=mesh(new T.TorusGeometry(.148,.046,12,32),0xb48bc6,player,0,1.2,0);scarf.material=wool(0xb48bc6);scarf.position.y=1.60;scarf.rotation.x=Math.PI/2;scarf.visible=save.scarf;let angle=Math.PI/7,elevation=.48,closeView=false,dir=null,view='town',auto=false,acc=0;const work=new T.Group();scene.add(work);work.visible=false;box(work,0xc9a47d,0,-.6,0,12,.3,9);const hands=[];for(let s of [-1,1]){let h=new T.Group();work.add(h);h.position.set(s*1.2,.1,.5);ball(h,0xe8b79a,0,0,0,.42,.24,.35);for(let i=0;i<4;i++)ball(h,0xf0c4a7,-.27+i*.17,.03,-.28,.1,.12,.28);let needle=cyl(h,0xb88d59,-s*.35,.2,-.3,.045,.045,2.2);needle.rotation.z=s*1.05;hands.push(h)}const yarn=new T.Group();work.add(yarn);yarn.position.set(2.05,-.02,-.45);const core=ball(yarn,0xb18bc8,0,0,0,.43,.39,.43);core.material=wool(0xb18bc8);
 for(let i=0;i<31;i++){const t=mesh(new T.TorusGeometry(.40,.025,7,48),i%3===0?0xc4a4d5:0xb18bc8,yarn,0,0,0);t.rotation.set(i*.49,i*.31,i*.17);t.material=wool(i%3===0?0xc4a4d5:0xb18bc8)}
 const strand=new T.CatmullRomCurve3([new T.Vector3(1.76,.16,-.32),new T.Vector3(1.37,-.28,-.16),new T.Vector3(.92,-.18,.26),new T.Vector3(.48,.15,.03)]);mesh(new T.TubeGeometry(strand,32,.022,8,false),0xb18bc8,work,0,0,0).material=wool(0xb18bc8);
 let cloth=new T.Group();work.add(cloth);function fabric(){for(const child of [...cloth.children]){child.geometry.dispose();cloth.remove(child)}for(let i=0;i<Math.min(120,Math.ceil(save.n/save.total*120));i++){let t=mesh(new T.TorusGeometry(.105,.033,8,16),0xb18bc8,cloth,(i%12-5.5)*.17,-.15-Math.floor(i/12)*.065,-.15+Math.floor(i/12)*.13);t.rotation.x=.8;t.material=wool(0xb18bc8)}}fabric();function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}addEventListener('resize',resize);resize();function panel(title,body,opts){let p=$('panel');p.replaceChildren();let h=document.createElement('h3');h.textContent=title;p.append(h);let d=document.createElement('p');d.textContent=body;p.append(d);for(let [label,fn] of [...opts,['닫기',()=>p.hidden=true]]){let b=document.createElement('button');b.textContent=label;b.onclick=fn;p.append(b)}p.hidden=false}function msg(s){$('hint').textContent=s;persist()}let stitchAt=0;function stitch(){if(view!=='knit')return;stitchAt=performance.now();save.n++;fabric();if(save.n>=save.total){save.stock++;save.n=0;auto=false;$('interact').textContent='자동 뜨기';fabric();msg('목도리 완성!');panel('목도리 완성','보관함에 추가했어요.',[['입기',()=>{save.stock--;save.scarf=true;scarf.visible=true;persist();$('panel').hidden=true}],['판매 +150',()=>{save.stock--;save.money+=150;persist();$('panel').hidden=true}]])}else msg(save.n+' / '+save.total+' 코')}
@@ -89,5 +113,5 @@ $('zoom').onclick=()=>{closeView=!closeView;$('zoom').textContent=closeView?'마
 const move=joystick($('moveStick')),look=joystick($('lookStick'));function resetControls(){move.reset();look.reset();dir=null}window.addEventListener('blur',resetControls);document.addEventListener('visibilitychange',()=>{if(document.hidden)resetControls()});
 let drag=null;renderer.domElement.onpointerdown=e=>{if(drag!==null)return;drag={id:e.pointerId,x:e.clientX,y:e.clientY};renderer.domElement.setPointerCapture(e.pointerId)};renderer.domElement.onpointermove=e=>{if(drag?.id===e.pointerId&&view==='town'){angle-=(e.clientX-drag.x)*.008;elevation=T.MathUtils.clamp(elevation+(e.clientY-drag.y)*.004,.12,1.05);drag.x=e.clientX;drag.y=e.clientY}};renderer.domElement.onpointerup=e=>{if(drag?.id!==e.pointerId)return;drag=null;if(view==='knit'&&!auto&&$('panel').hidden)stitch()};renderer.domElement.onpointercancel=()=>drag=null;
 let gait=0;
-let last=performance.now();function loop(t){let dt=Math.min(.05,(t-last)/1000);last=t;if(view==='town'){if($('panel').hidden){angle-=look.state.x*dt*2.1;elevation=T.MathUtils.clamp(elevation+look.state.y*dt*1.3,.12,1.05)}else resetControls();let mx=move.state.x,my=move.state.y,speed=Math.hypot(mx,my);if(speed>.015){const x=mx*Math.cos(angle)+my*Math.sin(angle),z=-mx*Math.sin(angle)+my*Math.cos(angle);player.position.x=T.MathUtils.clamp(player.position.x+x*dt*2.25,-17,17);player.position.z=T.MathUtils.clamp(player.position.z+z*dt*2.25,-17,17);const target=Math.atan2(x,z);player.rotation.y+=Math.atan2(Math.sin(target-player.rotation.y),Math.cos(target-player.rotation.y))*Math.min(1,dt*12);gait+=dt*7*speed;player.userData.legs.forEach((l,i)=>l.rotation.x=Math.sin(gait+i*Math.PI)*.37);player.userData.knees.forEach((k,i)=>k.rotation.x=Math.max(0,-Math.sin(gait+i*Math.PI))*.45);player.userData.arms.forEach((l,i)=>l.rotation.x=-Math.sin(gait+i*Math.PI)*.24)}else{[...player.userData.legs,...player.userData.knees,...player.userData.arms].forEach(l=>l.rotation.x*=Math.max(0,1-dt*13))}player.position.y=0;let p=player.position,distance=closeView?2.9:6.5,focus=closeView?1.14:1.05;camera.position.set(p.x+Math.sin(angle)*distance*Math.cos(elevation),focus+distance*Math.sin(elevation),p.z+Math.cos(angle)*distance*Math.cos(elevation));camera.lookAt(p.x,focus,p.z)}else{camera.position.set(0,3.5,5);camera.lookAt(0,0,0);if(auto){acc+=dt;if(acc>.55){acc=0;stitch()}}hands.forEach((h,i)=>h.rotation.y=(auto?Math.sin(t*.009+i)*.35:Math.max(0,1-(t-stitchAt)/350)*Math.sin(i?2:-2)*.45))}renderer.render(scene,camera);requestAnimationFrame(loop)}requestAnimationFrame(loop);
+let last=performance.now();function loop(t){let dt=Math.min(.05,(t-last)/1000);last=t;if(view==='town'){if($('panel').hidden){angle-=look.state.x*dt*2.1;elevation=T.MathUtils.clamp(elevation+look.state.y*dt*1.3,.12,1.05)}else resetControls();let mx=move.state.x,my=move.state.y,speed=Math.hypot(mx,my);if(speed>.015){const x=mx*Math.cos(angle)+my*Math.sin(angle),z=-mx*Math.sin(angle)+my*Math.cos(angle);player.position.x=T.MathUtils.clamp(player.position.x+x*dt*2.25,-17,17);player.position.z=T.MathUtils.clamp(player.position.z+z*dt*2.25,-17,17);const target=Math.atan2(x,z);player.rotation.y+=Math.atan2(Math.sin(target-player.rotation.y),Math.cos(target-player.rotation.y))*Math.min(1,dt*12);gait+=dt*7*speed;player.userData.legs.forEach((l,i)=>l.rotation.x=Math.sin(gait+i*Math.PI)*.37);player.userData.knees.forEach((k,i)=>k.rotation.x=Math.max(0,-Math.sin(gait+i*Math.PI))*.45);player.userData.arms.forEach((l,i)=>l.rotation.x=-Math.sin(gait+i*Math.PI)*.24)}else{[...player.userData.legs,...player.userData.knees,...player.userData.arms].forEach(l=>l.rotation.x*=Math.max(0,1-dt*13))}player.position.y=0;let p=player.position,distance=closeView?3.2:6.8,focus=closeView?1.22:1.15;camera.position.set(p.x+Math.sin(angle)*distance*Math.cos(elevation),focus+distance*Math.sin(elevation),p.z+Math.cos(angle)*distance*Math.cos(elevation));camera.lookAt(p.x,focus,p.z)}else{camera.position.set(0,3.5,5);camera.lookAt(0,0,0);if(auto){acc+=dt;if(acc>.55){acc=0;stitch()}}hands.forEach((h,i)=>h.rotation.y=(auto?Math.sin(t*.009+i)*.35:Math.max(0,1-(t-stitchAt)/350)*Math.sin(i?2:-2)*.45))}renderer.render(scene,camera);requestAnimationFrame(loop)}requestAnimationFrame(loop);
 </script></html>
