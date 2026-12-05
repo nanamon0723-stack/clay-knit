@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>CLAY KNIT 3D</title><style>*{box-sizing:border-box}body{margin:0;background:#c5d6b5;font:15px system-ui;color:#534439}canvas{display:block;touch-action:none}#hud{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none}#hud span,#hint{background:#fff5e5e8;padding:10px;border-radius:14px}#hint{position:absolute;top:65px;left:12px;max-width:85%;font-size:13px}button,select{background:#fff4e4;border:1px solid #bca68e;border-radius:12px;padding:12px;color:#534439;font:inherit;touch-action:none}#pad{position:absolute;bottom:15px;left:15px;text-align:center}#pad button{width:48px;height:48px;padding:0;margin:2px}#actions{position:absolute;bottom:20px;right:15px;display:grid;gap:8px}#panel{position:absolute;top:20%;left:50%;transform:translateX(-50%);width:min(90%,340px);background:#fff4e4;padding:20px;border-radius:22px;box-shadow:0 12px 40px #49392c55}#panel button{margin:4px}#error{position:absolute;top:40%;left:10%;right:10%;background:white;padding:20px} [hidden]{display:none!important}#hud span{box-shadow:0 4px 16px #55412b20;font-weight:700}button{box-shadow:0 3px 0 #bca68e88;background:#fff9ed}button:active{transform:translateY(2px)}#hint{background:#fff9eddd}#panel{border:2px solid #fff9ed} #hud small{font-size:10px;opacity:.65}#zoom{font-size:12px}button{user-select:none;-webkit-user-select:none} body{overflow:hidden;touch-action:none;overscroll-behavior:none}#pad{position:fixed;inset:0;pointer-events:none;z-index:2;--s:clamp(90px,24vh,132px)}.stick{position:absolute;bottom:25px;width:var(--s);height:var(--s);border-radius:50%;pointer-events:auto;touch-action:none;background:radial-gradient(circle,#f9eedc88 0 55%,#b7a38e99 56% 58%,#fff3db99 59%);border:2px solid #fff8e7bb;box-shadow:0 3px 12px #59463744,inset 0 2px 8px #66534444;user-select:none}.stick.left{left:18px}.stick.right{right:18px}.stick i{position:absolute;left:50%;top:50%;width:44%;height:44%;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 32% 25%,#fff2df,#d0b49a);box-shadow:0 3px 7px #604a3866;border:1px solid #fff4dd;pointer-events:none}.stick small{position:absolute;top:100%;left:50%;transform:translateX(-50%);background:#fff5dfc9;border-radius:10px;padding:2px 10px;white-space:nowrap;color:#625144}#actions{z-index:3;bottom:calc(clamp(90px,24vh,132px) + 38px);right:18px;gap:5px}#actions button{padding:8px 12px;font-size:13px}body.knitting #actions{bottom:18px}#panel{z-index:5;max-height:75vh;overflow:auto;touch-action:pan-y}#hud,#hint{z-index:3;pointer-events:none}@media (orientation:landscape) and (max-height:420px){#actions{bottom:20px;right:calc(clamp(90px,24vh,132px) + 37px);grid-template-columns:repeat(3,auto)}body.knitting #actions{right:18px;grid-template-columns:repeat(2,auto)}} </style><div id="hud"><span>🧶 CLAY KNIT <small>v0.6</small></span><span id="money"></span></div><div id="hint">왼손 이동 · 오른손 시점 조절</div><div id="pad"><div class="stick left" id="moveStick" aria-label="이동"><i></i><small>이동</small></div><div class="stick right" id="lookStick" aria-label="시점"><i></i><small>시점</small></div></div><div id="actions"><button id="zoom" aria-label="캐릭터 가까이 보기">가까이 보기</button><button id="interact">대화 / 입장</button><button id="knit">🧶 뜨개질</button></div><div id="panel" hidden></div><div id="error">3D 엔진을 불러오는 중… 인터넷 연결이 필요해요.</div><script type="module">
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>CLAY KNIT 3D</title><style>*{box-sizing:border-box}body{margin:0;background:#c5d6b5;font:15px system-ui;color:#534439}canvas{display:block;touch-action:none}#hud{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;pointer-events:none}#hud span,#hint{background:#fff5e5e8;padding:10px;border-radius:14px}#hint{position:absolute;top:65px;left:12px;max-width:85%;font-size:13px}button,select{background:#fff4e4;border:1px solid #bca68e;border-radius:12px;padding:12px;color:#534439;font:inherit;touch-action:none}#pad{position:absolute;bottom:15px;left:15px;text-align:center}#pad button{width:48px;height:48px;padding:0;margin:2px}#actions{position:absolute;bottom:20px;right:15px;display:grid;gap:8px}#panel{position:absolute;top:20%;left:50%;transform:translateX(-50%);width:min(90%,340px);background:#fff4e4;padding:20px;border-radius:22px;box-shadow:0 12px 40px #49392c55}#panel button{margin:4px}#error{position:absolute;top:40%;left:10%;right:10%;background:white;padding:20px} [hidden]{display:none!important}#hud span{box-shadow:0 4px 16px #55412b20;font-weight:700}button{box-shadow:0 3px 0 #bca68e88;background:#fff9ed}button:active{transform:translateY(2px)}#hint{background:#fff9eddd}#panel{border:2px solid #fff9ed} #hud small{font-size:10px;opacity:.65}#zoom{font-size:12px}button{user-select:none;-webkit-user-select:none} body{overflow:hidden;touch-action:none;overscroll-behavior:none}#pad{position:fixed;inset:0;pointer-events:none;z-index:2;--s:clamp(90px,24vh,132px)}.stick{position:absolute;bottom:25px;width:var(--s);height:var(--s);border-radius:50%;pointer-events:auto;touch-action:none;background:radial-gradient(circle,#f9eedc88 0 55%,#b7a38e99 56% 58%,#fff3db99 59%);border:2px solid #fff8e7bb;box-shadow:0 3px 12px #59463744,inset 0 2px 8px #66534444;user-select:none}.stick.left{left:18px}.stick.right{right:18px}.stick i{position:absolute;left:50%;top:50%;width:44%;height:44%;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 32% 25%,#fff2df,#d0b49a);box-shadow:0 3px 7px #604a3866;border:1px solid #fff4dd;pointer-events:none}.stick small{position:absolute;top:100%;left:50%;transform:translateX(-50%);background:#fff5dfc9;border-radius:10px;padding:2px 10px;white-space:nowrap;color:#625144}#actions{z-index:3;bottom:calc(clamp(90px,24vh,132px) + 38px);right:18px;gap:5px}#actions button{padding:8px 12px;font-size:13px}body.knitting #actions{bottom:18px}#panel{z-index:5;max-height:75vh;overflow:auto;touch-action:pan-y}#hud,#hint{z-index:3;pointer-events:none}@media (orientation:landscape) and (max-height:420px){#actions{bottom:20px;right:calc(clamp(90px,24vh,132px) + 37px);grid-template-columns:repeat(3,auto)}body.knitting #actions{right:18px;grid-template-columns:repeat(2,auto)}} </style><div id="hud"><span>🧶 CLAY KNIT <small>v0.7</small></span><span id="money"></span></div><div id="hint">왼손 이동 · 오른손 시점 조절</div><div id="pad"><div class="stick left" id="moveStick" aria-label="이동"><i></i><small>이동</small></div><div class="stick right" id="lookStick" aria-label="시점"><i></i><small>시점</small></div></div><div id="actions"><button id="zoom" aria-label="캐릭터 가까이 보기">가까이 보기</button><button id="interact">대화 / 입장</button><button id="knit">🧶 뜨개질</button></div><div id="panel" hidden></div><div id="error">3D 엔진을 불러오는 중… 인터넷 연결이 필요해요.</div><script type="module">
 import * as T from 'https://esm.sh/three@0.160.0';
 import {RoundedBoxGeometry} from 'https://esm.sh/three@0.160.0/examples/jsm/geometries/RoundedBoxGeometry.js';
 const $=x=>document.getElementById(x);let save={money:300,stock:0,scarf:false,shoes:false,quest:false,done:false,n:0,total:24};try{Object.assign(save,JSON.parse(localStorage.getItem('clay3d')||'{}'))}catch{}function persist(){try{localStorage.setItem('clay3d',JSON.stringify(save))}catch{}$('money').textContent=save.money+' 실방울'}persist();
@@ -35,10 +35,34 @@ function softProfile(p,c,points,x,y,z,depth=1,knitted=false){
 function softLimb(p,c,points,r,knitted=false){
  const curve=new T.CatmullRomCurve3(points.map(v=>new T.Vector3(...v)));const m=new T.Mesh(new T.TubeGeometry(curve,24,r,12,false),knitted?wool(c):porcelain(c));p.add(m);m.castShadow=true;m.receiveShadow=true;return m
 }
-function faceModel(p,c){
- const g=new T.SphereGeometry(1,64,40),v=g.attributes.position;
- for(let i=0;i<v.count;i++){const x=v.getX(i),y=v.getY(i),z=v.getZ(i);const jaw=1-.18*Math.max(0,-y);v.setXYZ(i,.326*x*jaw,.367*y,.294*z*(1-.07*Math.max(0,-y)));}
- g.computeVertexNormals();const m=new T.Mesh(g,porcelain(c));m.castShadow=true;m.receiveShadow=true;p.add(m);return m
+// Painted facial details on the actual head surface, not separate eyeball spheres.
+function faceModel(p,c,hair,teacher){
+ const g=new T.SphereGeometry(1,80,48),v=g.attributes.position,uv=g.attributes.uv;
+ for(let i=0;i<v.count;i++){const x=v.getX(i),y=v.getY(i),z=v.getZ(i);const jaw=1-.18*Math.max(0,-y);v.setXYZ(i,.326*x*jaw,.367*y,.294*z*(1-.07*Math.max(0,-y)));uv.setXY(i,.5+x*jaw*.44,.5+y*.44)}
+ g.computeVertexNormals();
+ const cn=document.createElement('canvas');cn.width=cn.height=1024;const q=cn.getContext('2d'),S=1024;
+ const base='#'+new T.Color(c).getHexString();q.fillStyle=base;q.fillRect(0,0,S,S);
+ // Canvas coordinates follow the projected front of the head.
+ function X(x){return S*(.5+x/.326*.44)}function Y(y){return S*(.5-y/.367*.44)}
+ const tint=q.createRadialGradient(X(0),Y(.07),0,X(0),Y(.07),430);tint.addColorStop(0,'rgba(255,237,214,.12)');tint.addColorStop(1,'rgba(172,116,96,.06)');q.fillStyle=tint;q.fillRect(0,0,S,S);
+ for(const sign of [-1,1]){
+ const cx=X(sign*.127),cy=Y(.035),w=91,h=54;
+ const blush=q.createRadialGradient(X(sign*.211),Y(-.082),2,X(sign*.211),Y(-.082),83);blush.addColorStop(0,'rgba(202,106,101,.27)');blush.addColorStop(1,'rgba(202,106,101,0)');q.fillStyle=blush;q.fillRect(cx-170,cy,340,210);
+ q.save();q.translate(cx,cy);q.rotate(-sign*.065);
+ q.beginPath();q.moveTo(-w,0);q.bezierCurveTo(-w*.64,-h*1.12,w*.55,-h*1.13,w,0);q.bezierCurveTo(w*.53,h*.91,-w*.60,h*.85,-w,0);q.closePath();q.fillStyle='#fff3e5';q.fill();q.save();q.clip();
+ const iris=q.createRadialGradient(-9,-13,3,0,0,51);iris.addColorStop(0,teacher?'#a59b86':'#b78a60');iris.addColorStop(.75,teacher?'#756956':'#80533b');iris.addColorStop(1,'#493529');q.fillStyle=iris;q.beginPath();q.ellipse(0,1,49,51,0,0,Math.PI*2);q.fill();
+ q.fillStyle='#382b26';q.beginPath();q.ellipse(0,1,26,35,0,0,Math.PI*2);q.fill();q.fillStyle='#fff8ed';q.beginPath();q.ellipse(-15,-20,10,12,0,0,Math.PI*2);q.fill();q.fillStyle='#e6cdb6';q.beginPath();q.ellipse(15,20,4,5,0,0,Math.PI*2);q.fill();q.restore();
+ q.strokeStyle='#624538';q.lineWidth=7;q.lineCap='round';q.beginPath();q.moveTo(-w,0);q.bezierCurveTo(-w*.64,-h*1.12,w*.55,-h*1.13,w,0);q.stroke();
+ q.strokeStyle='rgba(122,82,70,.45)';q.lineWidth=3;q.beginPath();q.moveTo(-w*.75,14);q.quadraticCurveTo(0,62,w*.80,10);q.stroke();q.restore();
+ q.strokeStyle=teacher?'#91847a':'#75503e';q.lineWidth=10;q.lineCap='round';q.beginPath();q.moveTo(cx-65,Y(.143));q.quadraticCurveTo(cx,Y(.180),cx+65,Y(.145));q.stroke();
+ }
+ q.strokeStyle='#a46b60';q.lineWidth=6;q.lineCap='round';q.beginPath();q.moveTo(X(-.045),Y(-.148));q.quadraticCurveTo(X(0),Y(-.170),X(.045),Y(-.148));q.stroke();
+ // Mask the painting to the front hemisphere by supplying a separate material via a vertex color blend in shader.
+ const painted=new T.CanvasTexture(cn);painted.colorSpace=T.SRGBColorSpace;
+ const mat=new T.MeshStandardMaterial({color:0xffffff,map:painted,roughness:.94,bumpMap:bump,bumpScale:.004});
+ mat.onBeforeCompile=shader=>{shader.uniforms.skinBase={value:new T.Color(c)};shader.vertexShader=shader.vertexShader.replace('#include <common>','#include <common>\nvarying float vFaceFront;').replace('#include <begin_vertex>','#include <begin_vertex>\nvFaceFront=position.z;');shader.fragmentShader=shader.fragmentShader.replace('#include <common>','#include <common>\nvarying float vFaceFront; uniform vec3 skinBase;').replace('#include <map_fragment>','#include <map_fragment>\ndiffuseColor.rgb=mix(skinBase,diffuseColor.rgb,smoothstep(0.02,0.13,vFaceFront));')};
+ mat.customProgramCacheKey=()=> 'painted-face-v07';
+ const m=new T.Mesh(g,mat);m.castShadow=true;m.receiveShadow=true;p.add(m);return m
 }
 function styledHair(p,c){
  const N=72,M=30,pos=[],uv=[],ix=[];
@@ -87,19 +111,10 @@ function doll(p,x,z,col,hair){
  }
  for(let j=0;j<4;j++)dollPart(a,0xc5a379,.126,1.40-j*.085,.197,.016,.016,.010);
  dollPart(a,skin,0,1.61,0,.106,.138,.108);
- const h=new T.Group();h.position.set(0,1.96,.012);a.add(h);faceModel(h,skin);
- for(const sign of [-1,1]){
- dollPart(h,skin,sign*.309,-.024,-.006,.065,.096,.057);
- const white=dollPart(h,0xfff7e9,sign*.128,.037,.265,.077,.074,.029);white.rotation.y=sign*.19;white.rotation.z=-sign*.065;
- const iris=dollPart(h,teacher?0x6c6253:0x78543f,sign*.124,.032,.290,.044,.056,.018);iris.rotation.y=sign*.15;
- dollPart(h,0x382d28,sign*.124,.033,.306,.023,.034,.010);
- dollPart(h,0xfffbf0,sign*.124-.011,.056,.315,.011,.013,.006);
- dollCurve(h,hc,[[sign*.063,.060,.282],[sign*.124,.112,.278],[sign*.19,.080,.251]],.010);
- const brow=dollPart(h,hc,sign*.13,.148,.251,.061,.014,.018);brow.rotation.z=sign*.08;
- const cheek=dollPart(h,0xe7aa9d,sign*.204,-.081,.224,.052,.026,.011);cheek.rotation.y=sign*.42;
- }
- dollPart(h,skin,0,-.049,.289,.041,.053,.052);
- dollCurve(h,0xa56c61,[[-.051,-.148,.261],[0,-.161,.278],[.051,-.148,.261]],.009);
+ const h=new T.Group();h.position.set(0,1.96,.012);a.add(h);faceModel(h,skin,hc,teacher);
+ for(const sign of [-1,1])dollPart(h,skin,sign*.309,-.024,-.006,.057,.084,.05);
+ // Small softly modeled nose; all other features are painted flush to the skin.
+ dollPart(h,skin,0,-.052,.286,.032,.038,.026);
  styledHair(h,hc);
  if(!teacher){const clip=dollPart(h,0xd8bb78,-.244,.20,.256,.065,.016,.012);clip.rotation.z=.56}
  else dollPart(h,hc,0,.18,-.278,.17,.17,.13);
